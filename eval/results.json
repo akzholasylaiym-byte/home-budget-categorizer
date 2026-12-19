@@ -1,0 +1,75 @@
+{
+  "categorization": [
+    {
+      "method": "rules",
+      "accuracy": 0.834,
+      "macro_f1": 0.926,
+      "llm_calls": 0,
+      "by_rules": 196,
+      "by_cache": 0,
+      "by_llm": 0,
+      "fallback": 39,
+      "seconds": 0.0,
+      "errors": 0,
+      "first_error": "",
+      "top_errors": "{('AIRBA FRESH', 'Groceries'): 11, ('YANDEX EDA', 'Food Delivery'): 8, ('DODO PIZZA', 'Cafes & Restaurants'): 3, ('GOOGLE ONE STORAGE', 'Subscriptions'): 3, ('HELIOS AZS', 'Transport'): 3}"
+    },
+    {
+      "method": "llm",
+      "accuracy": 0.651,
+      "macro_f1": 0.847,
+      "llm_calls": 2,
+      "by_rules": 0,
+      "by_cache": 0,
+      "by_llm": 235,
+      "fallback": 0,
+      "seconds": 2.8,
+      "errors": 0,
+      "first_error": ""
+    },
+    {
+      "method": "hybrid",
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "llm_calls": 1,
+      "by_rules": 196,
+      "by_cache": 0,
+      "by_llm": 39,
+      "fallback": 0,
+      "seconds": 0.8,
+      "errors": 0,
+      "first_error": ""
+    },
+    {
+      "method": "hybrid_cached",
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "llm_calls": 0,
+      "by_rules": 196,
+      "by_cache": 39,
+      "by_llm": 0,
+      "fallback": 0,
+      "seconds": 0.0,
+      "errors": 0,
+      "first_error": ""
+    }
+  ],
+  "anomaly": {
+    "seeds": 10,
+    "injected": 150,
+    "flagged": 165,
+    "tp": 130,
+    "fp": 35,
+    "fn": 20,
+    "precision": 0.788,
+    "recall": 0.867
+  },
+  "budget": {
+    "naive_mape": 42.4,
+    "naive_wape": 29.3,
+    "median_mape": 37.4,
+    "median_wape": 26.1,
+    "months_tested": 5.0,
+    "seeds": 10
+  }
+}
