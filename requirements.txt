@@ -1,6 +1,8 @@
-pandas
-pdfplumber
-streamlit
-pytest
-python-dotenv
-requests
+pandas>=2.2,<4
+pdfplumber>=0.11
+streamlit>=1.50
+pytest>=8
+python-dotenv>=1.0
+requests>=2.31
+truststore>=0.9   # trust the Windows certificate store (antivirus HTTPS inspection)
+reportlab>=4.0   # only for scripts/generate_data.py (writes the sample PDF)

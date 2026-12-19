@@ -15,3 +15,9 @@ Python 3.11+, pandas, SQLite, pdfplumber, Streamlit, pytest. LLM via a configura
 - Small, focused changes; one module per task. Type hints and short docstrings.
 - Never commit `.env`, API keys or real bank statements. Use synthetic data in `data/sample`.
 - Each team member owns one area (see README); keep modules independent.
+
+## Commands
+- `pytest` — all tests (offline; the LLM is faked in `tests/conftest.py`).
+- `python -m eval.run_eval [--llm]` — evaluation, writes `eval/results.json`; paste the tables into EVALUATION.md.
+- `python -m scripts.generate_data` — regenerate synthetic data.
+- `streamlit run app/main.py` — the UI.
