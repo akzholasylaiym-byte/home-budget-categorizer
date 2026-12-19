@@ -1,0 +1,236 @@
+date,amount,description,balance,true_category,in_rules
+2026-06-01,520000,Пополнение ЗАРПЛАТА ТОО DALA ANALYTICS,820000,Income,True
+2026-06-01,-2360,Покупка YANDEX GO TAXI,817640,Transport,True
+2026-06-01,-200,Покупка ONAY ALMATY,817440,Transport,True
+2026-06-02,-200,Покупка ONAY ALMATY,817240,Transport,True
+2026-06-02,-10460,Покупка EUROPHARMA #61,806780,Health,True
+2026-06-03,-180000,Покупка АРЕНДА КВАРТИРЫ ИП НУРЛАНОВ,626780,Rent,True
+2026-06-03,-8960,Покупка YANDEX EDA,617820,Food Delivery,False
+2026-06-04,-3940,Покупка STARBUCKS DOSTYK PLAZA,613880,Cafes & Restaurants,True
+2026-06-04,-1710,Покупка YANDEX GO TAXI,612170,Transport,True
+2026-06-04,-200,Покупка ONAY ALMATY,611970,Transport,True
+2026-06-05,-4500,Покупка KCELL MOBILE,607470,Mobile & Internet,True
+2026-06-06,-13000,Перевод Асель С. +7 708 593 66 25,594470,Transfers,True
+2026-06-07,-7990,Покупка KAZAKHTELECOM INTERNET,586480,Mobile & Internet,True
+2026-06-07,-4140,Покупка KFC MEGA ALMATY,582340,Cafes & Restaurants,True
+2026-06-08,-1900,Покупка STARBUCKS DOSTYK PLAZA,580440,Cafes & Restaurants,True
+2026-06-09,-1860,Покупка COFFEEDAY #79,578580,Cafes & Restaurants,True
+2026-06-10,-15951,Покупка ALSECO KOMMUNALNYE,562629,Utilities,True
+2026-06-10,-6308,Покупка ALMATYENERGOSBYT,556321,Utilities,True
+2026-06-10,-5900,Покупка AIRBA FRESH #47,550421,Groceries,False
+2026-06-10,-6780,Покупка AIRBA FRESH #83,543641,Groceries,False
+2026-06-10,-200,Покупка ONAY ALMATY,543441,Transport,True
+2026-06-11,-3270,Покупка GLOVO*ORDER,540171,Food Delivery,True
+2026-06-12,-1990,Покупка SPOTIFY P2B5,538181,Subscriptions,True
+2026-06-12,-1700,Покупка AIRBA FRESH #57,536481,Groceries,False
+2026-06-13,-3370,Покупка SMALL #36 ALMATY,533111,Groceries,True
+2026-06-13,-200,Покупка ONAY ALMATY,532911,Transport,True
+2026-06-13,-14830,Покупка FLIP.KZ,518081,Shopping,False
+2026-06-14,-6710,Покупка YANDEX EDA,511371,Food Delivery,False
+2026-06-14,-200,Покупка ONAY ALMATY,511171,Transport,True
+2026-06-14,-16510,Покупка SINOOIL AZS,494661,Transport,False
+2026-06-15,-3990,Покупка NETFLIX.COM,490671,Subscriptions,True
+2026-06-15,-19080,Покупка MAGNUM CASH&CARRY ALMATY,471591,Groceries,True
+2026-06-15,-6740,Покупка GLOVO*ORDER,464851,Food Delivery,True
+2026-06-15,-9980,Покупка HELIOS AZS #73,454871,Transport,False
+2026-06-15,-16920,Покупка DOCTOR ZHUMAN CLINIC,437951,Health,False
+2026-06-16,-890,Покупка SMALL #97 ALMATY,437061,Groceries,True
+2026-06-16,-11590,Покупка TOIMART ALMATY,425471,Groceries,False
+2026-06-16,-4340,Покупка STARBUCKS DOSTYK PLAZA,421131,Cafes & Restaurants,True
+2026-06-16,-200,Покупка ONAY ALMATY,420931,Transport,True
+2026-06-17,-3760,Покупка STARBUCKS DOSTYK PLAZA,417171,Cafes & Restaurants,True
+2026-06-17,-7470,Покупка WOLT KAZAKHSTAN,409701,Food Delivery,True
+2026-06-17,-200,Покупка ONAY ALMATY,409501,Transport,True
+2026-06-18,-22690,Покупка MAGNUM CASH&CARRY ALMATY,386811,Groceries,True
+2026-06-18,-16780,Покупка MAGNUM CASH&CARRY ALMATY,370031,Groceries,True
+2026-06-18,-4280,Покупка AIRBA FRESH #21,365751,Groceries,False
+2026-06-18,-2740,Покупка YANDEX GO TAXI,363011,Transport,True
+2026-06-18,-8460,Покупка FLIP.KZ,354551,Shopping,False
+2026-06-19,-2180,Покупка YANDEX GO TAXI,352371,Transport,True
+2026-06-20,-990,Покупка GOOGLE ONE STORAGE,351381,Subscriptions,False
+2026-06-20,-10860,Покупка MAGNUM CASH&CARRY ALMATY,340521,Groceries,True
+2026-06-20,-13510,Покупка SINOOIL AZS,327011,Transport,False
+2026-06-21,-200,Покупка ONAY ALMATY,326811,Transport,True
+2026-06-22,-2330,Покупка COFFEEDAY #68,324481,Cafes & Restaurants,True
+2026-06-22,-2040,Покупка COFFEEDAY #61,322441,Cafes & Restaurants,True
+2026-06-22,-3130,Покупка YANDEX GO TAXI,319311,Transport,True
+2026-06-22,-200,Покупка ONAY ALMATY,319111,Transport,True
+2026-06-22,-30000,Снятие Снятие наличных ATM HALYK BANK,289111,Cash,True
+2026-06-23,-2320,Покупка STARBUCKS DOSTYK PLAZA,286791,Cafes & Restaurants,True
+2026-06-23,-5130,Покупка WOLT KAZAKHSTAN,281661,Food Delivery,True
+2026-06-25,-3440,Покупка YANDEX GO TAXI,278221,Transport,True
+2026-06-26,-5360,Покупка KFC MEGA ALMATY,272861,Cafes & Restaurants,True
+2026-06-26,-1240,Покупка YANDEX GO TAXI,271621,Transport,True
+2026-06-26,-200,Покупка ONAY ALMATY,271421,Transport,True
+2026-06-26,-11000,Перевод Мадина Т. +7 701 968 37 39,260421,Transfers,True
+2026-06-28,15000,Перевод от Айгерим М.,275421,Income,True
+2026-06-29,-5240,Покупка AIRBA FRESH #28,270181,Groceries,False
+2026-06-29,-200,Покупка ONAY ALMATY,269981,Transport,True
+2026-06-29,-73410,Покупка TECHNODOM ONLINE,196571,Shopping,True
+2026-06-29,-17000,Перевод Айгерим Б. +7 705 517 79 95,179571,Transfers,True
+2026-06-30,-3520,Покупка STARBUCKS DOSTYK PLAZA,176051,Cafes & Restaurants,True
+2026-06-30,-7510,Покупка WOLT KAZAKHSTAN,168541,Food Delivery,True
+2026-06-30,-200,Покупка ONAY ALMATY,168341,Transport,True
+2026-07-01,520000,Пополнение ЗАРПЛАТА ТОО DALA ANALYTICS,688341,Income,True
+2026-07-01,-2890,Покупка SMALL #18 ALMATY,685451,Groceries,True
+2026-07-01,-5450,Покупка KINOPARK 11 ESENTAI,680001,Entertainment,True
+2026-07-02,-28400,Покупка GALMART ESENTAI,651601,Groceries,True
+2026-07-03,-180000,Покупка АРЕНДА КВАРТИРЫ ИП НУРЛАНОВ,471601,Rent,True
+2026-07-03,-200,Покупка ONAY ALMATY,471401,Transport,True
+2026-07-03,-20010,Покупка COURSERA.ORG,451391,Education,True
+2026-07-04,-6320,Покупка MAGNUM CASH&CARRY ALMATY,445071,Groceries,True
+2026-07-04,-17280,Покупка MAGNUM CASH&CARRY ALMATY,427791,Groceries,True
+2026-07-04,-920,Покупка SMALL #17 ALMATY,426871,Groceries,True
+2026-07-04,-2160,Покупка COFFEEDAY #25,424711,Cafes & Restaurants,True
+2026-07-05,-4500,Покупка KCELL MOBILE,420211,Mobile & Internet,True
+2026-07-05,-24960,Покупка MAGNUM CASH&CARRY ALMATY,395251,Groceries,True
+2026-07-05,-4230,Покупка KFC MEGA ALMATY,391021,Cafes & Restaurants,True
+2026-07-05,-200,Покупка ONAY ALMATY,390821,Transport,True
+2026-07-05,-6000,Перевод Мадина Е. +7 705 596 23 19,384821,Transfers,True
+2026-07-06,-5660,Покупка KINOPARK 11 ESENTAI,379161,Entertainment,True
+2026-07-07,-7990,Покупка KAZAKHTELECOM INTERNET,371171,Mobile & Internet,True
+2026-07-08,-5080,Покупка YANDEX EDA,366091,Food Delivery,False
+2026-07-08,-940,Покупка YANDEX GO TAXI,365151,Transport,True
+2026-07-08,-2820,Покупка YANDEX GO TAXI,362331,Transport,True
+2026-07-09,-12650,Покупка MAGNUM CASH&CARRY ALMATY,349681,Groceries,True
+2026-07-09,-3370,Покупка SMALL #30 ALMATY,346311,Groceries,True
+2026-07-09,-3190,Покупка YANDEX EDA,343121,Food Delivery,False
+2026-07-10,-22820,Покупка ALSECO KOMMUNALNYE,320301,Utilities,True
+2026-07-10,-5886,Покупка ALMATYENERGOSBYT,314415,Utilities,True
+2026-07-10,-2720,Покупка SMALL #12 ALMATY,311695,Groceries,True
+2026-07-10,-6120,Покупка TOIMART ALMATY,305575,Groceries,False
+2026-07-11,-3000,Покупка YANDEX GO TAXI,302575,Transport,True
+2026-07-12,-1990,Покупка SPOTIFY P2B5,300585,Subscriptions,True
+2026-07-12,-200,Покупка ONAY ALMATY,300385,Transport,True
+2026-07-14,-4170,Покупка SMALL #42 ALMATY,296215,Groceries,True
+2026-07-14,-200,Покупка ONAY ALMATY,296015,Transport,True
+2026-07-15,-3990,Покупка NETFLIX.COM,292025,Subscriptions,True
+2026-07-15,-30000,Снятие Снятие наличных ATM HALYK BANK,262025,Cash,True
+2026-07-16,-200,Покупка ONAY ALMATY,261825,Transport,True
+2026-07-17,-970,Покупка COFFEEDAY #26,260855,Cafes & Restaurants,True
+2026-07-18,-4520,Покупка WOLT KAZAKHSTAN,256335,Food Delivery,True
+2026-07-18,-200,Покупка ONAY ALMATY,256135,Transport,True
+2026-07-18,-7870,Покупка EUROPHARMA #52,248265,Health,True
+2026-07-18,-12590,Покупка WILDBERRIES KZ,235675,Shopping,True
+2026-07-19,-3500,Покупка STARBUCKS DOSTYK PLAZA,232175,Cafes & Restaurants,True
+2026-07-19,-200,Покупка ONAY ALMATY,231975,Transport,True
+2026-07-19,-200,Покупка ONAY ALMATY,231775,Transport,True
+2026-07-20,-990,Покупка GOOGLE ONE STORAGE,230785,Subscriptions,False
+2026-07-20,-12000,Перевод Ерлан К. +7 701 456 70 73,218785,Transfers,True
+2026-07-21,-1620,Покупка COFFEEDAY #86,217165,Cafes & Restaurants,True
+2026-07-21,-200,Покупка ONAY ALMATY,216965,Transport,True
+2026-07-22,-1800,Покупка SMALL #22 ALMATY,215165,Groceries,True
+2026-07-22,-5290,Покупка AIRBA FRESH #64,209875,Groceries,False
+2026-07-22,-8690,Покупка AIRBA FRESH #25,201185,Groceries,False
+2026-07-22,-2200,Покупка YANDEX GO TAXI,198985,Transport,True
+2026-07-22,-16460,Покупка HELIOS AZS #92,182525,Transport,False
+2026-07-23,-200,Покупка ONAY ALMATY,182325,Transport,True
+2026-07-24,-3150,Покупка STARBUCKS DOSTYK PLAZA,179175,Cafes & Restaurants,True
+2026-07-24,-200,Покупка ONAY ALMATY,178975,Transport,True
+2026-07-25,-3660,Покупка SMALL #50 ALMATY,175315,Groceries,True
+2026-07-25,-2300,Покупка STARBUCKS DOSTYK PLAZA,173015,Cafes & Restaurants,True
+2026-07-25,-3490,Покупка YANDEX GO TAXI,169525,Transport,True
+2026-07-26,-200,Покупка ONAY ALMATY,169325,Transport,True
+2026-07-26,-4230,Покупка KINOPARK 11 ESENTAI,165095,Entertainment,True
+2026-07-27,-200,Покупка ONAY ALMATY,164895,Transport,True
+2026-07-27,27000,Перевод от Мадина Е.,191895,Income,True
+2026-07-28,-1050,Покупка YANDEX GO TAXI,190845,Transport,True
+2026-07-28,-200,Покупка ONAY ALMATY,190645,Transport,True
+2026-07-29,-200,Покупка ONAY ALMATY,190445,Transport,True
+2026-07-30,-5390,Покупка SMALL #83 ALMATY,185055,Groceries,True
+2026-07-31,-1880,Покупка STARBUCKS DOSTYK PLAZA,183175,Cafes & Restaurants,True
+2026-07-31,-200,Покупка ONAY ALMATY,182975,Transport,True
+2026-07-31,-200,Покупка ONAY ALMATY,182775,Transport,True
+2026-08-01,520000,Пополнение ЗАРПЛАТА ТОО DALA ANALYTICS,702775,Income,True
+2026-08-01,-4080,Покупка SMALL #61 ALMATY,698695,Groceries,True
+2026-08-01,-4770,Покупка AIRBA FRESH #32,693925,Groceries,False
+2026-08-01,-7990,Покупка YANDEX EDA,685935,Food Delivery,False
+2026-08-01,-14960,Покупка WILDBERRIES KZ,670975,Shopping,True
+2026-08-02,-6810,Покупка AIRBA FRESH #52,664165,Groceries,False
+2026-08-02,-6670,Покупка DODO PIZZA ALMATY,657495,Cafes & Restaurants,False
+2026-08-02,-30000,Снятие Снятие наличных ATM HALYK BANK,627495,Cash,True
+2026-08-03,-180000,Покупка АРЕНДА КВАРТИРЫ ИП НУРЛАНОВ,447495,Rent,True
+2026-08-04,-2000,Покупка COFFEEDAY #11,445495,Cafes & Restaurants,True
+2026-08-04,-6130,Покупка YANDEX EDA,439365,Food Delivery,False
+2026-08-04,-4950,Покупка EUROPHARMA #35,434415,Health,True
+2026-08-05,-4500,Покупка KCELL MOBILE,429915,Mobile & Internet,True
+2026-08-05,-2100,Покупка COFFEEDAY #81,427815,Cafes & Restaurants,True
+2026-08-05,-3100,Покупка YANDEX GO TAXI,424715,Transport,True
+2026-08-05,-1520,Покупка YANDEX GO TAXI,423195,Transport,True
+2026-08-05,-2120,Покупка YANDEX GO TAXI,421075,Transport,True
+2026-08-06,-5780,Покупка GLOVO*ORDER,415295,Food Delivery,True
+2026-08-06,-200,Покупка ONAY ALMATY,415095,Transport,True
+2026-08-06,-200,Покупка ONAY ALMATY,414895,Transport,True
+2026-08-06,-11690,Покупка EUROPHARMA #98,403205,Health,True
+2026-08-07,-7990,Покупка KAZAKHTELECOM INTERNET,395215,Mobile & Internet,True
+2026-08-07,-13270,Покупка MAGNUM CASH&CARRY ALMATY,381945,Groceries,True
+2026-08-07,-2030,Покупка COFFEEDAY #98,379915,Cafes & Restaurants,True
+2026-08-07,-6790,Покупка YANDEX EDA,373125,Food Delivery,False
+2026-08-07,-200,Покупка ONAY ALMATY,372925,Transport,True
+2026-08-07,-200,Покупка ONAY ALMATY,372725,Transport,True
+2026-08-08,-1210,Покупка COFFEEDAY #52,371515,Cafes & Restaurants,True
+2026-08-08,-4750,Покупка KFC MEGA ALMATY,366765,Cafes & Restaurants,True
+2026-08-08,-200,Покупка ONAY ALMATY,366565,Transport,True
+2026-08-08,-3080,Покупка CHAPLIN CINEMAS MEGA,363485,Entertainment,True
+2026-08-09,-2980,Покупка SMALL #66 ALMATY,360505,Groceries,True
+2026-08-09,-1120,Покупка COFFEEDAY #13,359385,Cafes & Restaurants,True
+2026-08-09,-12870,Покупка SUSHI MASTER #56,346515,Cafes & Restaurants,False
+2026-08-10,-19654,Покупка ALSECO KOMMUNALNYE,326861,Utilities,True
+2026-08-10,-5338,Покупка ALMATYENERGOSBYT,321523,Utilities,True
+2026-08-10,-1800,Покупка SMALL #44 ALMATY,319723,Groceries,True
+2026-08-10,-23780,Покупка WILDBERRIES KZ,295943,Shopping,True
+2026-08-10,-4000,Перевод Айгерим К. +7 701 704 15 18,291943,Transfers,True
+2026-08-11,-2990,Покупка SMALL #39 ALMATY,288953,Groceries,True
+2026-08-11,-3560,Покупка AIRBA FRESH #26,285393,Groceries,False
+2026-08-11,-9790,Покупка TOIMART ALMATY,275603,Groceries,False
+2026-08-11,-5660,Покупка GLOVO*ORDER,269943,Food Delivery,True
+2026-08-11,-200,Покупка ONAY ALMATY,269743,Transport,True
+2026-08-12,-1990,Покупка SPOTIFY P2B5,267753,Subscriptions,True
+2026-08-13,-24530,Покупка MAGNUM CASH&CARRY ALMATY,243223,Groceries,True
+2026-08-14,-14420,Покупка MAGNUM CASH&CARRY ALMATY,228803,Groceries,True
+2026-08-14,-200,Покупка ONAY ALMATY,228603,Transport,True
+2026-08-14,-200,Покупка ONAY ALMATY,228403,Transport,True
+2026-08-15,-3990,Покупка NETFLIX.COM,224413,Subscriptions,True
+2026-08-15,-2360,Покупка YANDEX GO TAXI,222053,Transport,True
+2026-08-15,-14000,Перевод Айгерим С. +7 708 945 77 77,208053,Transfers,True
+2026-08-16,-7920,Покупка DODO PIZZA ALMATY,200133,Cafes & Restaurants,False
+2026-08-17,-12020,Покупка NAVAT CAFE,188113,Cafes & Restaurants,False
+2026-08-18,-17170,Покупка MAGNUM CASH&CARRY ALMATY,170943,Groceries,True
+2026-08-18,-3000,Перевод Ерлан С. +7 702 426 27 13,167943,Transfers,True
+2026-08-18,21000,Перевод от Айгерим Д.,188943,Income,True
+2026-08-19,-1530,Покупка COFFEEDAY #20,187413,Cafes & Restaurants,True
+2026-08-19,-200,Покупка ONAY ALMATY,187213,Transport,True
+2026-08-19,-14970,Покупка TICKETON.KZ,172243,Entertainment,False
+2026-08-19,-6000,Перевод Мадина С. +7 706 918 92 83,166243,Transfers,True
+2026-08-20,-990,Покупка GOOGLE ONE STORAGE,165253,Subscriptions,False
+2026-08-20,-1840,Покупка COFFEEDAY #36,163413,Cafes & Restaurants,True
+2026-08-20,-6840,Покупка DODO PIZZA ALMATY,156573,Cafes & Restaurants,False
+2026-08-20,-7170,Покупка GLOVO*ORDER,149403,Food Delivery,True
+2026-08-21,-1990,Покупка SMALL #79 ALMATY,147413,Groceries,True
+2026-08-21,-5500,Покупка SMALL #68 ALMATY,141913,Groceries,True
+2026-08-21,-1530,Покупка YANDEX GO TAXI,140383,Transport,True
+2026-08-22,-5300,Покупка SMALL #52 ALMATY,135083,Groceries,True
+2026-08-22,-1750,Покупка COFFEEDAY #76,133333,Cafes & Restaurants,True
+2026-08-22,-4020,Покупка WOLT KAZAKHSTAN,129313,Food Delivery,True
+2026-08-22,-1110,Покупка YANDEX GO TAXI,128203,Transport,True
+2026-08-22,-200,Покупка ONAY ALMATY,128003,Transport,True
+2026-08-23,-3680,Покупка AIRBA FRESH #81,124323,Groceries,False
+2026-08-23,-2270,Покупка COFFEEDAY #31,122053,Cafes & Restaurants,True
+2026-08-23,-3380,Покупка YANDEX GO TAXI,118673,Transport,True
+2026-08-23,-1990,Покупка YANDEX GO TAXI,116683,Transport,True
+2026-08-23,-1580,Покупка YANDEX GO TAXI,115103,Transport,True
+2026-08-23,-2790,Покупка EUROPHARMA #55,112313,Health,True
+2026-08-25,-1970,Покупка SMALL #81 ALMATY,110343,Groceries,True
+2026-08-26,-3240,Покупка YANDEX GO TAXI,107103,Transport,True
+2026-08-26,-1040,Покупка YANDEX GO TAXI,106063,Transport,True
+2026-08-27,-200,Покупка ONAY ALMATY,105863,Transport,True
+2026-08-27,-200,Покупка ONAY ALMATY,105663,Transport,True
+2026-08-28,-18170,Покупка MAGNUM CASH&CARRY ALMATY,87493,Groceries,True
+2026-08-28,-21200,Покупка GALMART ESENTAI,66293,Groceries,True
+2026-08-28,-3940,Покупка WOLT KAZAKHSTAN,62353,Food Delivery,True
+2026-08-28,-3630,Покупка GLOVO*ORDER,58723,Food Delivery,True
+2026-08-28,-6510,Покупка YANDEX EDA,52213,Food Delivery,False
+2026-08-28,-200,Покупка ONAY ALMATY,52013,Transport,True
+2026-08-29,-7740,Покупка WILDBERRIES KZ,44273,Shopping,True
+2026-08-30,-13860,Покупка MAGNUM CASH&CARRY ALMATY,30413,Groceries,True
+2026-08-31,-13950,Покупка HELIOS AZS #36,16463,Transport,False
