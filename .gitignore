@@ -9,3 +9,6 @@ data/private/
 .idea/
 .vscode/
 .DS_Store
+
+# demo recordings (large files; upload the video to Canvas/Drive instead)
+demo_video/

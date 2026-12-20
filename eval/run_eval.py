@@ -58,6 +58,15 @@ def eval_categorization(use_llm: bool) -> list[dict]:
                      "llm_calls": st.llm_calls, "by_rules": st.by_rules, "by_cache": st.by_cache,
                      "by_llm": st.by_llm, "fallback": st.fallback, "seconds": round(time.time() - t0, 1),
                      "errors": len(st.errors), "first_error": st.errors[0] if st.errors else ""})
+        if mode == "llm":
+            # error analysis: which true categories the LLM confuses, written for EVALUATION.md
+            errs = out.assign(truth=truth)
+            errs = errs[errs["category"] != errs["truth"]]
+            table = (errs.groupby(["truth", "category"]).agg(n=("merchant", "size"),
+                     examples=("merchant", lambda m: ", ".join(sorted(set(m))[:4])))
+                     .reset_index().sort_values("n", ascending=False))
+            table.to_csv(ROOT / "eval" / "llm_errors.csv", index=False)
+            rows[-1]["error_table"] = table.head(8).to_dict("records")
         if mode == "rules":
             wrong = out.assign(truth=truth)
             wrong = wrong[wrong["category"] != wrong["truth"]]
@@ -104,7 +113,13 @@ def main() -> None:
     args = ap.parse_args()
 
     res = {"categorization": eval_categorization(args.llm), "anomaly": eval_anomalies(), "budget": eval_budget()}
-    (ROOT / "eval" / "results.json").write_text(json.dumps(res, indent=2, ensure_ascii=False))
+    out_path = ROOT / "eval" / "results.json"
+    if not args.llm and out_path.exists():
+        # keep the LLM rows of an earlier `--llm` run instead of silently dropping them
+        old = json.loads(out_path.read_text(encoding="utf-8"))
+        done = {r["method"] for r in res["categorization"]}
+        res["categorization"] += [r for r in old.get("categorization", []) if r["method"] not in done]
+    out_path.write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
 
     print(f"\n## Categorization ({len(pd.read_csv(LABELED))} labelled transactions, {len(CATEGORIES)} categories)")
     print("| Method | Accuracy | Macro-F1 | LLM calls | rules / cache / LLM / fallback |\n|---|---|---|---|---|")
@@ -114,6 +129,12 @@ def main() -> None:
     for r in res["categorization"]:
         if r["first_error"]:
             print(f"\n[!] {r['method']}: {r['errors']} LLM error(s), first: {r['first_error']}")
+    llm_rows = [r for r in res["categorization"] if r.get("error_table")]
+    if llm_rows:
+        print("\n## LLM-only errors (true → predicted), also in eval/llm_errors.csv")
+        print("| True | Predicted | n | Example merchants |\n|---|---|---|---|")
+        for e in llm_rows[0]["error_table"]:
+            print(f"| {e['truth']} | {e['category']} | {e['n']} | {e['examples']} |")
     a = res["anomaly"]
     print(f"\n## Anomaly detection ({a['seeds']} synthetic statements, {a['injected']} injected anomalies)")
     print(f"| Method | Precision | Recall | TP | FP | FN |\n|---|---|---|---|---|---|\n"

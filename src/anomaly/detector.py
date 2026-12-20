@@ -106,7 +106,7 @@ def _flag(exp: pd.DataFrame, idx, reason: str, details: str, **facts) -> dict:
             "amount": row["amount"], "reason": reason, "details": details, "facts": base}
 
 
-def explain(flag_facts: dict, client: LLMClient | None, lang: str = "Russian") -> str:
+def explain(flag_facts: dict, client: LLMClient | None, lang: str = "English") -> str:
     """Short explanation of a flag. Uses the LLM when available, otherwise a template."""
     if client is not None and client.available:
         try:
@@ -116,8 +116,8 @@ def explain(flag_facts: dict, client: LLMClient | None, lang: str = "Russian") -
     reason = flag_facts.get("reason")
     amt = f"{flag_facts.get('amount_kzt', 0):,}".replace(",", " ")
     if reason == "duplicate":
-        return f"Платёж {amt} ₸ в {flag_facts['merchant']} повторился в течение суток — проверьте, не двойное ли это списание."
+        return f"{amt} ₸ at {flag_facts['merchant']} was charged twice within a day — check that it is not a double charge."
     if reason == "new_merchant":
-        return f"Первая покупка в {flag_facts['merchant']} на {amt} ₸ — больше обычного для категории {flag_facts['category']}."
+        return f"First purchase at {flag_facts['merchant']}: {amt} ₸, more than usual for {flag_facts['category']}."
     med = f"{flag_facts.get('usual_median', 0):,}".replace(",", " ")
-    return f"{amt} ₸ в {flag_facts['merchant']} — намного больше обычной траты (медиана {med} ₸)."
+    return f"{amt} ₸ at {flag_facts['merchant']} is far above the usual spend there (median {med} ₸)."

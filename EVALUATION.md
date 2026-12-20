@@ -11,14 +11,22 @@ Model: `openai/gpt-oss-120b` on Groq (free tier), temperature 0, batches of 25 m
 | Method | Accuracy | Macro-F1 | LLM calls | rules / cache / LLM / fallback |
 |---|---|---|---|---|
 | Rules only | 0.834 | 0.926 | 0 | 196 / 0 / 0 / 39 |
-| LLM only | 0.651 | 0.847 | 2 | 0 / 0 / 235 / 0 |
+| LLM only | 0.651 / 0.728 (two runs) | 0.847 / 0.861 | 2 | 0 / 0 / 235 / 0 |
 | **Hybrid (empty cache)** | **1.000** | **1.000** | **1** | 196 / 0 / 39 / 0 |
 | Hybrid (warm cache) | 1.000 | 1.000 | 0 | 196 / 39 / 0 / 0 |
 
 Findings:
 - **Hybrid is the best method.** Rules handle 83% of transactions for free and were never wrong on this set (196/196). The LLM only sees the 12 unknown merchants, in one call, and labelled all of them correctly (AIRBA FRESH → Groceries, YANDEX EDA → Food Delivery, HELIOS AZS → Transport, …). Accuracy goes from 0.834 to 1.000.
 - **The cache works:** on the second run the same merchants come from SQLite and the LLM is not called at all.
-- **LLM alone is worse than rules alone** (0.651). Accuracy is much lower than macro-F1 (0.847), so the errors are concentrated in a few frequent classes rather than spread over all of them. A likely cause: after masking, a transfer is only the word "ПЕРЕВОД" with no amount sign, so the model cannot tell an incoming transfer (Income) from an outgoing one (Transfers); rules use the sign. We did not inspect every LLM-only error, so this explanation is a hypothesis. Either way, the result supports the design: rules for what we know, LLM only for the unknown.
+- **LLM alone is worse than rules alone** (0.651 on 19 Dec, 0.728 on 20 Dec: the model's answers vary a little between runs even at temperature 0). We first guessed that masked transfers ("ПЕРЕВОД" without the amount sign) were the problem. The error analysis (`eval/llm_errors.csv`, 20 Dec run) shows the guess was **wrong**:
+
+  | True | Predicted by LLM | Transactions | Merchant |
+  |---|---|---|---|
+  | Transport | Cafes & Restaurants | 43 | ONAY (Almaty transit card) |
+  | Groceries | Shopping | 18 | SMALL (grocery chain) |
+  | Income | Transfers | 3 | ПЕРЕВОД ОТ (incoming transfer) |
+
+  Almost all errors (61 of 64) are **local Kazakhstan brands the model does not know**; the transfer problem explains only 3. The rule dictionary contains exactly this local knowledge, which is why hybrid (rules first, LLM only for unknown merchants) beats both.
 - Caveats: the set is synthetic and small (12 unknown merchants), so 1.000 is optimistic; on real statements with messier merchant strings we expect lower accuracy. The LLM answer can also vary slightly between runs.
 
 ## 2. Anomaly detection

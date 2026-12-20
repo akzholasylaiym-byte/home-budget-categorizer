@@ -92,7 +92,7 @@ def backtest(df: pd.DataFrame, window: int = 3) -> dict[str, float]:
     return res
 
 
-def justify(budget: pd.DataFrame, client: LLMClient | None, lang: str = "Russian") -> str:
+def justify(budget: pd.DataFrame, client: LLMClient | None, lang: str = "English") -> str:
     """Short text justification. LLM writes words only; numbers come from `budget`."""
     rows = budget.head(8).to_dict("records")
     if client is not None and client.available:
@@ -101,9 +101,9 @@ def justify(budget: pd.DataFrame, client: LLMClient | None, lang: str = "Russian
         except LLMError:
             pass
     if not rows:
-        return "Недостаточно данных для бюджета."
+        return "Not enough data for a budget."
     total = sum(r["budget"] for r in budget.to_dict("records"))
     top = ", ".join(f"{r['category']} ({r['budget']:,} ₸)".replace(",", " ") for r in rows[:3])
-    return (f"Рекомендуемый бюджет на следующий месяц: {total:,} ₸.".replace(",", " ")
-            + f" Крупнейшие статьи: {top}. Лимиты основаны на медиане трёх последних месяцев "
-            "плюс регулярные платежи (подписки, связь, аренда).")
+    return (f"Recommended budget for next month: {total:,} ₸.".replace(",", " ")
+            + f" Largest items: {top}. Limits are the median of the last three months "
+            "plus regular payments (subscriptions, mobile, rent).")

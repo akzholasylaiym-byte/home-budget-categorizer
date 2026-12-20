@@ -16,16 +16,36 @@
     },
     {
       "method": "llm",
-      "accuracy": 0.651,
-      "macro_f1": 0.847,
+      "accuracy": 0.728,
+      "macro_f1": 0.861,
       "llm_calls": 2,
       "by_rules": 0,
       "by_cache": 0,
       "by_llm": 235,
       "fallback": 0,
-      "seconds": 2.8,
+      "seconds": 3.3,
       "errors": 0,
-      "first_error": ""
+      "first_error": "",
+      "error_table": [
+        {
+          "truth": "Transport",
+          "category": "Cafes & Restaurants",
+          "n": 43,
+          "examples": "ONAY"
+        },
+        {
+          "truth": "Groceries",
+          "category": "Shopping",
+          "n": 18,
+          "examples": "SMALL"
+        },
+        {
+          "truth": "Income",
+          "category": "Transfers",
+          "n": 3,
+          "examples": "ПЕРЕВОД ОТ"
+        }
+      ]
     },
     {
       "method": "hybrid",
@@ -36,7 +56,7 @@
       "by_cache": 0,
       "by_llm": 39,
       "fallback": 0,
-      "seconds": 0.8,
+      "seconds": 1.0,
       "errors": 0,
       "first_error": ""
     },

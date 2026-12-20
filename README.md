@@ -1,5 +1,7 @@
 # Smart Home Budget & Expense Categorizer
 
+[![tests](https://github.com/akzholasylaiym-byte/home-budget-categorizer/actions/workflows/tests.yml/badge.svg)](https://github.com/akzholasylaiym-byte/home-budget-categorizer/actions/workflows/tests.yml)
+
 A personal finance assistant. Upload a bank statement (Kaspi, Halyk or generic CSV, or a text PDF) and get:
 
 1. every transaction in one schema, with personal data masked;
@@ -8,6 +10,12 @@ A personal finance assistant. Upload a bank statement (Kaspi, Halyk or generic C
 4. a next-month budget per category (recurring payments + 3-month median), with a short justification.
 
 > CSS4007 Final Project, Narxoz University. Team: Asylaiym, Asel. Built with **Claude Code**.
+
+| Overview | Unusual transactions | Next-month budget |
+|---|---|---|
+| ![Overview](docs/screenshots/overview.png) | ![Anomalies](docs/screenshots/anomalies.png) | ![Budget](docs/screenshots/budget.png) |
+
+*Screenshots: synthetic sample, rules-only mode (no API key).*
 
 ## Quick start (clean machine)
 Requires Python 3.11+.
@@ -27,8 +35,17 @@ Other commands:
 ```bash
 python -m scripts.generate_data    # regenerate synthetic statements in data/sample and data/eval
 python -m eval.run_eval            # evaluation without LLM (rules, anomalies, budget)
-python -m eval.run_eval --llm      # adds LLM-only and hybrid categorization (needs .env)
+python -m eval.run_eval --llm      # adds LLM-only and hybrid categorization (needs .env), writes eval/llm_errors.csv
+python -m scripts.check_llm        # one-command check of the LLM settings in .env
 ```
+Windows: if `.venv\Scripts\activate` is blocked, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once.
+
+### Recording the backup demo video
+```bash
+python -m pip install playwright   # once; uses the Edge/Chrome already on the laptop
+python -m scripts.record_demo      # starts the app, uploads a synthetic statement, clicks through all tabs
+```
+The video is saved to `demo_video/` (git-ignored). With a key in `.env` it shows hybrid mode with live LLM calls.
 
 ## How it works
 ```
@@ -47,7 +64,8 @@ statement.csv/pdf ─► ingestion (parse, normalize, mask) ─► categorizer �
 | `src/synthetic.py` | synthetic statements with ground truth (no real people or data) |
 | `app/main.py` | Streamlit UI: upload, editable categories, charts, anomalies, budget |
 | `eval/run_eval.py` | evaluation, writes `eval/results.json` |
-| `tests/` | pytest; the LLM is replaced by an offline fake |
+| `tests/` | pytest; the LLM is replaced by an offline fake; run on every push by GitHub Actions |
+| `scripts/` | data generator, LLM check, demo recorder |
 
 Design rules (see [CLAUDE.md](CLAUDE.md)): the LLM never does arithmetic and never decides what is an anomaly; personal data is masked before any LLM call; each merchant goes to the LLM once (cache).
 
@@ -57,7 +75,7 @@ Summary (details and discussion in [EVALUATION.md](EVALUATION.md)):
 | Part | Result |
 |---|---|
 | Categorization, 235 labelled tx: rules only | accuracy 0.834, 0 LLM calls |
-| Categorization: LLM only (gpt-oss-120b via Groq) | accuracy 0.651, 2 calls |
+| Categorization: LLM only (gpt-oss-120b via Groq) | accuracy 0.65–0.73 (two runs), 2 calls; errors are local brands (ONAY, SMALL) |
 | **Categorization: hybrid (rules → cache → LLM)** | **accuracy 1.000, 1 call (0 with warm cache)** |
 | Anomaly detection (150 injected anomalies) | precision 0.788, recall 0.867 |
 | Budget backtest, MAPE | 3-month median 37.4% vs naive 42.4% |
