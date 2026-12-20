@@ -42,8 +42,23 @@ Errors:
 
 The 3-month median beats the naive baseline on both metrics. MAPE is high for small categories with rare purchases (Entertainment, Education), which is why we also report WAPE (error weighted by spend).
 
+## 4. Check on a real statement
+Besides the synthetic sets, we ran the app on one real Kaspi Gold PDF statement of a team member (one month, 20.11.26–20.12.26). The statement is personal data, so it is **not** in the repository; only the results are reported here.
+
+| Check | Result |
+|---|---|
+| Transactions parsed | 77 of 77 |
+| Totals vs the bank's own summary on page 2 | match to the tiyn: opening 88,00 ₸ + income 316 377,95 ₸ − expenses 315 917,42 ₸ = closing **548,53 ₸**, as printed by the bank |
+| Categorized by rules | 70 of 77; the other 7 (charity funds, a small sole trader, a generic "Магазин", the annual card fee, a tax refund pair) are left for the LLM in hybrid mode |
+| Personal data | names after «Перевод» and «Пополнение» are masked before any LLM call |
+| Anomaly flags | 0 (one month of history; the new-merchant rule needs 30 days) |
+
+How the check was done: the bank prints a summary (opening balance, income, expenses by type, closing balance) above the transaction table. We compared our totals with it. The first run was 11 001,44 ₸ short; that is how we found that a foreign purchase cell (`- 11 001,44 ₸ (- 23,20 USD)`) broke the amount parser (DECISIONS #10–11).
+
+Limits: one statement of one person; no hand labels for categories, so we report coverage by rules, not accuracy. The LLM part on this statement was checked only by looking at the result in the app.
+
 ## Discussion / limitations
-- Synthetic data: labels are exact but the data is cleaner than real statements. Real Kaspi/Halyk exports may differ in columns; the parser rejects unknown formats with a clear error.
+- Synthetic data: labels are exact but the data is cleaner than real statements (the real-statement check in section 4 found two parser bugs the synthetic tests missed). Real Kaspi/Halyk exports may differ in columns; the parser rejects unknown formats with a clear error.
 - The PDF parser handles text PDFs with one table; scanned PDFs would need OCR.
 - Masking is regex-based: it removes names after transfer words, phones, cards, IBANs, IINs and e-mails, but not every name (for example a landlord's surname inside a merchant string). In hybrid mode such rows are usually matched by rules and never sent to the LLM.
 - The LLM output is validated: anything outside the 16 categories or not valid JSON becomes `Other`, and the error is counted.

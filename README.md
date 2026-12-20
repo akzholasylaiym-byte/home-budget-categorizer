@@ -61,6 +61,7 @@ Summary (details and discussion in [EVALUATION.md](EVALUATION.md)):
 | **Categorization: hybrid (rules → cache → LLM)** | **accuracy 1.000, 1 call (0 with warm cache)** |
 | Anomaly detection (150 injected anomalies) | precision 0.788, recall 0.867 |
 | Budget backtest, MAPE | 3-month median 37.4% vs naive 42.4% |
+| Real Kaspi Gold statement (not in repo) | 77/77 transactions parsed, totals match the bank summary, 70/77 categorized by rules |
 
 ## Data
 All data in `data/` is **synthetic**, produced by `src/synthetic.py`. Merchant names are real Almaty shops used only as strings; people, phones and amounts are invented. Never commit real statements (`data/private/` is git-ignored).
