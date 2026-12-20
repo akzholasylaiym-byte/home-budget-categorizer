@@ -74,3 +74,57 @@ def test_masking_removes_personal_data(text, leak):
 def test_masking_keeps_merchants():
     assert mask_text("Покупка MAGNUM CASH&CARRY ALMATY") == "Покупка MAGNUM CASH&CARRY ALMATY"
     assert "магазина" in mask_text("возврат от магазина")
+
+
+def test_pdf_tables_with_summary_and_wrapped_rows():
+    from src.ingestion.parsers import _from_frame, tables_to_frame
+
+    summary = [["Доступно на 20.12.26", "Пополнения", "Покупки"], ["150 000,00 ₸", "+ 520 000,00 ₸", "- 370 000,00 ₸"]]
+    page1 = [
+        ["Дата", "Сумма", "Операция", None, "Детали"],
+        ["01.12.26", "- 2 500,00 ₸", "Покупка", None, "MAGNUM CASH&CARRY"],
+        ["", "", "", None, "ALMATY"],  # wrapped line
+        ["02.12.26", "+ 10 000,00 ₸", "Перевод", None, "Айгерим К."],
+    ]
+    page2 = [
+        ["Дата", "Сумма", "Операция", None, "Детали"],  # header repeated on the next page
+        ["03.12.26", "- 200,00 ₸", "Покупка", None, "ONAY"],
+    ]
+    raw = tables_to_frame([summary, page1, page2])
+    assert list(raw.columns) == ["Дата", "Сумма", "Операция", "Детали"]
+    df = _from_frame(raw)
+    assert len(df) == 3
+    assert df["amount"].tolist() == [-2500.0, 10000.0, -200.0]
+    assert "ALMATY" in df["description"].iloc[0]
+    assert df["date"].iloc[0] == pd.Timestamp("2026-12-01")
+
+
+def test_pdf_text_fallback():
+    from src.ingestion.parsers import _from_frame, text_to_frame
+
+    text = "Выписка по Kaspi Gold\n01.12.26  - 2 500,00 ₸  Покупка  MAGNUM\n02.12.26 + 10 000,00 ₸ Пополнение С карты\nИтого"
+    df = _from_frame(text_to_frame(text))
+    assert len(df) == 2 and df["amount"].tolist() == [-2500.0, 10000.0]
+
+
+def test_pdf_without_transactions_gives_clear_error(tmp_path):
+    from reportlab.pdfgen import canvas
+
+    path = tmp_path / "empty.pdf"
+    c = canvas.Canvas(str(path))
+    c.drawString(100, 750, "Hello, no table here")
+    c.save()
+    with pytest.raises(ValueError, match="No transaction table"):
+        parse_pdf(str(path))
+
+
+def test_amount_with_foreign_currency_note():
+    # Kaspi prints the original currency under the KZT amount for purchases abroad
+    assert parse_amount("- 11 001,44 ₸\n(- 23,20 USD)") == -11001.44
+    assert parse_amount("- 11 001,44 ₸ (- 23,20 USD)") == -11001.44
+
+
+def test_masking_incoming_transfers_and_kazakh_letters():
+    assert "Əлия" not in mask_text("Пополнение Əлия К.")
+    assert "Данияр" not in mask_text("Пополнение Данияр С.")
+    assert mask_text("Пополнение С карты другого банка") == "Пополнение С карты другого банка"

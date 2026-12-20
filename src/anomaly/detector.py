@@ -9,6 +9,7 @@ from ..llm.prompts import EXPLAIN_SYSTEM, explain_anomaly_prompt
 MAD_THRESHOLD = 3.5      # robust z-score cut-off (Iglewicz & Hoaglin)
 MIN_HISTORY = 5          # need this many expenses in a category to judge
 NEW_MERCHANT_FACTOR = 2  # new merchant is suspicious if > 2x the category median
+NEW_MERCHANT_HISTORY_DAYS = 30
 DUPLICATE_DAYS = 1
 MAX_SAME_AMOUNT = 3   # more repeats of the exact amount = fixed price, not a duplicate
 MIN_RATIO = 3         # and the spend must be at least 3x the usual one
@@ -59,12 +60,14 @@ def detect_anomalies(df: pd.DataFrame) -> pd.DataFrame:
             flags.append(_flag(exp, idx, "amount", f"{exp.at[idx, 'spend'] / med:.1f}x the usual spend at {what}",
                                usual_median=round(med), robust_z=round(float(z[idx]), 1)))
 
-    first_month = exp["date"].dt.to_period("M").min()
+    # a merchant is only "new" once we have at least NEW_MERCHANT_HISTORY_DAYS of history;
+    # in a one-month statement almost every shop would otherwise look new
+    history_start = exp["date"].min() + pd.Timedelta(days=NEW_MERCHANT_HISTORY_DAYS)
     seen: set[str] = set()
     cat_median = exp.groupby("category")["spend"].median()
     for idx, row in exp.sort_values("date").iterrows():
         m = row["merchant"]
-        if m not in seen and row["date"].to_period("M") > first_month:
+        if m not in seen and row["date"] >= history_start:
             med = cat_median.get(row["category"], 0)
             if med and row["spend"] > NEW_MERCHANT_FACTOR * med:
                 flags.append(_flag(exp, idx, "new_merchant", "first purchase at this merchant, unusually large",

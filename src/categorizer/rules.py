@@ -34,6 +34,7 @@ RULES: dict[str, str] = {
     "WOLT": "Food Delivery", "GLOVO": "Food Delivery", "CHOCOFOOD": "Food Delivery",
     # transport
     "YANDEX GO": "Transport", "YANDEX.GO": "Transport", "ONAY": "Transport", "INDRIVE": "Transport",
+    "AVTOBYS": "Transport",
     # utilities
     "ALSECO": "Utilities", "ENERGO": "Utilities",
     # mobile
@@ -43,11 +44,12 @@ RULES: dict[str, str] = {
     "EUROPHARMA": "Health", "SADYKHAN": "Health", "APTEKA": "Health",
     # shopping
     "TECHNODOM": "Shopping", "SULPAK": "Shopping", "WILDBERRIES": "Shopping", "KASPI MAGAZIN": "Shopping",
+    "МАГАЗИНЕ НА KASPI": "Shopping", "ZARA": "Shopping", "NEW YORKER": "Shopping", "ЗОЛОТОЕ ЯБЛОКО": "Shopping",
     # entertainment
     "KINOPARK": "Entertainment", "CHAPLIN": "Entertainment",
     # subscriptions
     "SPOTIFY": "Subscriptions", "NETFLIX": "Subscriptions", "YANDEX PLUS": "Subscriptions",
-    "ICLOUD": "Subscriptions", "APPLE.COM": "Subscriptions",
+    "ICLOUD": "Subscriptions", "APPLE.COM": "Subscriptions", "CLAUDE": "Subscriptions", "OPENAI": "Subscriptions",
     # education
     "COURSERA": "Education", "UDEMY": "Education",
     # rent / transfers / cash / income

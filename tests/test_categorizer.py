@@ -96,3 +96,9 @@ def test_network_error_is_retried(monkeypatch):
 
     monkeypatch.setattr(c, "_groq", flaky)
     assert c.complete("hi") == "ok" and len(calls) == 2
+
+
+def test_rules_for_common_kaspi_merchants():
+    assert rule_category(normalize_merchant("Покупка Билет Avtobys. Оплата проезда")) == "Transport"
+    assert rule_category(normalize_merchant("Покупка В Магазине на Kaspi.kz")) == "Shopping"
+    assert rule_category(normalize_merchant("Покупка ANTHROPIC* CLAUDE SUB")) == "Subscriptions"

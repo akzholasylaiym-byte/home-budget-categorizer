@@ -11,8 +11,8 @@ _IIN = re.compile(r"\b\d{12}\b")
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
 # "Перевод Айгерим К." / "Transfer to Aigerim K." -> person name after a transfer keyword
 _PERSON = re.compile(
-    r"(?P<kw>(?i:перевод от|перевод для|перевод|transfer to|transfer from|от|для)\s+)"
-    r"(?P<name>[A-ZА-ЯЁӘҒҚҢӨҰҮҺІ][a-zа-яёәғқңөұүһі]+(\s+[A-ZА-ЯЁӘҒҚҢӨҰҮҺІ][a-zа-яёәғқңөұүһі]*\.?)?)"
+    r"(?P<kw>(?i:перевод от|перевод для|перевод|пополнение от|пополнение|аударым|transfer to|transfer from|от|для)\s+)"
+    r"(?P<name>[A-ZА-ЯЁӘƏҒҚҢӨҰҮҺІ][a-zа-яёәəғқңөұүһі]+(\s+[A-ZА-ЯЁӘƏҒҚҢӨҰҮҺІ][a-zа-яёәəғқңөұүһі]*\.?)?)"
 )
 
 

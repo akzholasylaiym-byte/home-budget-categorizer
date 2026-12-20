@@ -22,21 +22,30 @@ FORMATS: dict[str, dict[str, str]] = {
 }
 
 
+_AMOUNT = re.compile(r"([+\-−–]?)\s*(\d[\d\s\u00a0]*(?:[.,]\d+)*)")
+
+
 def parse_amount(value) -> float | None:
-    """Parse '- 12 500,00 ₸', '+3 000', '1,234.50' into a float."""
+    """Parse '- 12 500,00 ₸', '+3 000', '1,234.50' into a float.
+
+    Only the first number counts: a Kaspi cell for a foreign purchase reads
+    '- 11 001,44 ₸ (- 23,20 USD)' and the USD part must be ignored.
+    """
     if value is None or (isinstance(value, float) and pd.isna(value)):
         return None
     if isinstance(value, (int, float)):
         return float(value)
-    s = str(value).replace("\u00a0", " ").replace("₸", "").replace("KZT", "").strip()
-    neg = s.startswith("-") or s.startswith("−")
-    s = re.sub(r"[^\d,.\-]", "", s).lstrip("-")
+    m = _AMOUNT.search(str(value).replace("\u00a0", " "))
+    if not m:
+        return None
+    neg = m.group(1) in ("-", "−", "–")
+    s = re.sub(r"\s", "", m.group(2))
     if "," in s and "." in s:
         s = s.replace(",", "")
     else:
         s = s.replace(",", ".")
-    if not s:
-        return None
+    if s.count(".") > 1:  # thousands separators such as 1.234.567
+        s = s.replace(".", "", s.count(".") - 1)
     try:
         num = float(s)
     except ValueError:
@@ -83,26 +92,99 @@ def parse_csv(source: str | BinaryIO) -> pd.DataFrame:
     return _from_frame(raw)
 
 
+def _cell(value) -> str:
+    """Clean a PDF table cell: None -> '', collapse line breaks and spaces."""
+    return "" if value is None else " ".join(str(value).split())
+
+
+def _header_format(row: list[str]) -> str | None:
+    """Return the statement format if this row looks like a transaction-table header."""
+    try:
+        return detect_format([c for c in row if c])
+    except ValueError:
+        return None
+
+
+def tables_to_frame(tables: list[list[list]]) -> pd.DataFrame | None:
+    """Turn the raw tables of a PDF into one transactions frame.
+
+    Real statements (e.g. Kaspi Gold) contain several tables: a summary (balance, totals) and the
+    transaction table, split over pages. We take the first row that looks like a known header,
+    keep only rows of the same width after it, ignore other tables, drop empty columns and glue
+    wrapped lines (a row with an empty date) to the previous transaction.
+    """
+    header: list[str] | None = None
+    keep: list[int] = []
+    date_i = desc_i = None
+    rows: list[list[str]] = []
+    for table in tables:
+        for raw in table:
+            row = [_cell(c) for c in raw]
+            if not any(row):
+                continue
+            fmt = _header_format(row)
+            if fmt:
+                if header is None:
+                    header = row
+                    keep = [i for i, c in enumerate(row) if c]
+                    aliases = FORMATS[fmt]
+                    names = {i: aliases.get(c.lower()) for i, c in enumerate(row)}
+                    date_i = next((i for i, n in names.items() if n == "date"), None)
+                    desc_i = next((i for i, n in names.items() if n == "description"), None)
+                continue  # header repeated on a new page
+            if header is None or len(row) != len(header):
+                continue  # summary tables and other blocks
+            if date_i is not None and not row[date_i]:
+                if rows and desc_i is not None:  # wrapped text of the previous transaction
+                    extra = " ".join(c for c in row if c)
+                    rows[-1][desc_i] = (rows[-1][desc_i] + " " + extra).strip()
+                continue
+            rows.append(row)
+    if header is None or not rows:
+        return None
+    return pd.DataFrame([[r[i] for i in keep] for r in rows], columns=[header[i] for i in keep])
+
+
+_PDF_LINE = re.compile(
+    r"^(?P<date>\d{2}\.\d{2}\.\d{2,4})\s+(?P<amount>[+\-−–]\s?[\d\s\u00a0]+[,.]\d{2})\s*₸?\s+"
+    r"(?P<operation>\S+)\s*(?P<details>.*)$"
+)
+
+
+def text_to_frame(text: str) -> pd.DataFrame | None:
+    """Fallback for PDFs without detectable tables: one transaction per text line.
+
+    Matches Kaspi-style lines such as '01.12.24  - 2 500,00 ₸  Покупка  MAGNUM'.
+    """
+    rows = []
+    for line in text.splitlines():
+        m = _PDF_LINE.match(" ".join(line.split()))
+        if m:
+            amount = m["amount"].replace("−", "-").replace("–", "-")
+            rows.append([m["date"], amount, m["operation"], m["details"]])
+    if not rows:
+        return None
+    return pd.DataFrame(rows, columns=["Дата", "Сумма", "Операция", "Детали"])
+
+
 def parse_pdf(source: str | BinaryIO) -> pd.DataFrame:
-    """Extract the transaction table from a text PDF statement."""
+    """Extract transactions from a text PDF statement (tables first, then text lines)."""
     import pdfplumber
 
-    frames = []
-    header = None
+    tables, text = [], []
     with pdfplumber.open(source) as pdf:
         for page in pdf.pages:
-            for table in page.extract_tables():
-                rows = [r for r in table if r and any(cell for cell in r)]
-                if not rows:
-                    continue
-                if header is None:
-                    header, rows = rows[0], rows[1:]
-                elif rows[0] == header:
-                    rows = rows[1:]
-                frames.append(pd.DataFrame(rows, columns=header))
-    if not frames:
-        raise ValueError("No tables found in PDF")
-    return _from_frame(pd.concat(frames, ignore_index=True))
+            tables.extend(page.extract_tables())
+            text.append(page.extract_text() or "")
+    raw = tables_to_frame(tables)
+    if raw is None:
+        raw = text_to_frame("\n".join(text))
+    if raw is None:
+        raise ValueError(
+            "No transaction table found in the PDF. Supported: Kaspi, Halyk and generic statements "
+            "with a header row (date, amount, description). Scanned PDFs are not supported; try the CSV export."
+        )
+    return _from_frame(raw)
 
 
 def parse_statement(name: str, source) -> pd.DataFrame:

@@ -7,7 +7,7 @@ A personal finance assistant. Upload a bank statement (Kaspi, Halyk or generic C
 3. a list of unusual transactions (statistics decide, the LLM only explains);
 4. a next-month budget per category (recurring payments + 3-month median), with a short justification.
 
-> CSS4007 Final Project, Narxoz University. Team: Asylaiym, Asel, [third member]. Built with **Claude Code**.
+> CSS4007 Final Project, Narxoz University. Team: Asylaiym, Asel. Built with **Claude Code**.
 
 ## Quick start (clean machine)
 Requires Python 3.11+.
@@ -18,7 +18,7 @@ python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env               # optional: add an LLM key (Groq/Gemini) or use Ollama
-pytest                             # 45 tests, no network needed
+pytest                             # 52 tests, no network needed
 streamlit run app/main.py          # open http://localhost:8501, pick a sample in the sidebar
 ```
 Without a key the app runs in **rules-only** mode with template explanations; everything else works.
@@ -74,7 +74,7 @@ All data in `data/` is **synthetic**, produced by `src/synthetic.py`. Merchant n
 |---|---|
 | Asylaiym | Ingestion, parsers, masking |
 | Asel | Categorization, LLM integration, its evaluation |
-| Together | Anomaly, budget, UI, their evaluation |
+| Asylaiym & Asel | Anomaly, budget, UI, their evaluation |
 
 ## Use of the agentic tool
 Claude Code wrote most of the code from the rules in `CLAUDE.md`; we reviewed every module, ran the tests and the evaluation, and fixed what was wrong. Mistakes of the agent that we caught are listed in [DECISIONS.md](DECISIONS.md); our own view is in [REFLECTION.md](REFLECTION.md).

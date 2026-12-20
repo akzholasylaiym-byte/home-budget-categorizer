@@ -74,3 +74,10 @@ def test_justify_without_llm():
 def test_extract_json_variants():
     assert extract_json('```json\n{"a": 1}\n```') == {"a": 1}
     assert extract_json('Sure! {"a": "b"} hope it helps') == {"a": "b"}
+
+
+def test_no_new_merchant_alarms_in_first_30_days(mk):
+    rows = [(f"2026-11-{d:02d}", -1000, "SMALL") for d in range(1, 21)]
+    rows += [("2026-11-25", -30000, "ZARA")]  # first purchase, but only 24 days of history
+    flags = detect_anomalies(categorize(mk(rows), mode="rules")[0])
+    assert "new_merchant" not in ", ".join(flags["reason"])
